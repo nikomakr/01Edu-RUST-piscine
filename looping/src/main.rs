@@ -8,10 +8,13 @@ fn main() {
         println!("{}", riddle);
 
         let mut answer = String::new();
-        io::stdin().read_line(&mut answer).unwrap();
+        let bytes = io::stdin().read_line(&mut answer).unwrap();
+        if bytes == 0 {
+            break;
+        }
         trials += 1;
 
-        if answer.trim() == "the letter e" {
+        if answer.trim() == "Human" {
             println!("Number of trials: {}", trials);
             break;
         }
