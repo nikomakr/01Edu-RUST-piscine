@@ -14,7 +14,9 @@ fn main() {
         }
         trials += 1;
 
-        if answer.trim() == "Human" {
+        if answer.trim().eq_ignore_ascii_case("human")
+            || answer.trim().eq_ignore_ascii_case("a human")
+        {
             println!("Number of trials: {}", trials);
             break;
         }
