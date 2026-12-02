@@ -1,7 +1,7 @@
 use std::io;
 
 fn main() {
-    let riddle = "What walks on four legs in the morning, two at noon, and three in the evening?";
+    let riddle = "I am the beginning of the end, and the end of time and space. I am essential to creation, and I surround every place. What am I?";
     let mut trials = 0;
 
     loop {
@@ -15,7 +15,7 @@ fn main() {
         trials += 1;
 
         let cleaned = answer.trim().to_lowercase();
-        if cleaned == "human" || cleaned == "a human" || cleaned == "man" || cleaned == "a man" {
+        if cleaned == "the letter e" {
             println!("Number of trials: {}", trials);
             break;
         }
