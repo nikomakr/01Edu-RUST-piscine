@@ -58,6 +58,15 @@ impl Drawable for Line {
     }
 
     fn draw(&self, image: &mut Image) {
-        todo!()
+        tfn draw(&self, image: &mut Image) {
+            let dx = self.end.x - self.start.x;
+            let dy = self.end.y - self.start.y;
+            let steps = dx.abs().max(dy.abs()).max(1);
+
+        for i in 0..=steps {
+            let x = self.start.x + dx * i / steps;
+            let y = self.start.y + dy * i / steps;
+            image.display(x, y, self.color());
+        }
     }
 }
