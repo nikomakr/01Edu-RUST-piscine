@@ -49,3 +49,13 @@ impl Triangle {
         }
     }
 }
+
+impl Drawable for Line {
+    fn color(&self) -> Color {
+        todo!()
+    }
+
+    fn draw(&self, image: &mut Image) {
+        todo!()
+    }
+}
