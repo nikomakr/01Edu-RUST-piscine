@@ -33,3 +33,19 @@ impl Line {
         }
     }
 }
+
+pub struct Triangle {
+    pub a: Point,
+    pub b: Point,
+    pub c: Point,
+}
+
+impl Triangle {
+    pub fn new(a: &Point, b: &Point, c: &Point) -> Triangle {
+        Triangle {
+            a: Point::new(a.x, a.y),
+            b: Point::new(b.x, b.y),
+            c: Point::new(c.x, c.y),
+        }
+    }
+}
