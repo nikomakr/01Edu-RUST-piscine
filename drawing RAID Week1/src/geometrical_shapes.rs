@@ -52,7 +52,9 @@ impl Triangle {
 
 impl Drawable for Line {
     fn color(&self) -> Color {
-        todo!()
+        fn color(&self) -> Color {
+            Color::rgb(255, 0, 0)
+        }
     }
 
     fn draw(&self, image: &mut Image) {
