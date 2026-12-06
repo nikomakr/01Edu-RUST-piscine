@@ -4,13 +4,6 @@ Repo to create for this project: https://learn.01founders.co/git/nmakridi/drawin
 
 Rust project version: 1.85.1
 
-## Team
-
-- Team leader: Niko (the repo is owned by Niko)
-- Team members: Amal, Claudia, Sabri, Musab
-
-This is a group project. We work together in pair programming sessions, writing and reviewing the code as a team, and push all commits from one laptop (Niko's). The commit history shows one author, but every change is the work of the whole team.
-
 ## Instructions
 
 The purpose of this exercise is to create an image like the example below.
@@ -100,3 +93,18 @@ A PNG file: `image.png`
 
 - [Image processing library](https://docs.rs/raster/0.2.0/raster/)
 - [Traits](https://doc.rust-lang.org/stable/book/ch10-02-traits.html)
+
+## Dependencies
+
+- [raster](https://docs.rs/raster/latest/raster/) 0.2.0: image library used by the usage code.
+
+### Known build warning
+
+`cargo build` reports that `bitflags` 0.7.0, `num-bigint` 0.1.45 and `num-rational` 0.1.43 contain code that a future Rust version will reject. These are dependencies of `raster`, not project code. The build passes on Rust 1.85.1. The warning can't be removed without replacing `raster`, which would change the usage code in the brief.
+
+## Team
+
+- Team leader: Niko (the repo is owned by Niko)
+- Team members: Amal, Claudia, Sabri, Musab
+
+This is a group project. We work together in pair programming sessions, writing and reviewing the code as a team, and push all commits from one laptop (Niko's). The commit history shows one author, but every change is the work of the whole team.
