@@ -1,3 +1,4 @@
+use rand::Rng;
 use raster::{Color, Image};
 
 pub trait Displayable {
@@ -17,6 +18,11 @@ pub struct Point {
 impl Point {
     pub fn new(x: i32, y: i32) -> Point {
         Point { x, y }
+    }
+
+    pub fn random(width: i32, height: i32) -> Point {
+        let mut rng = rand::thread_rng();
+        Point::new(rng.gen_range(0..width), rng.gen_range(0..height))
     }
 }
 
