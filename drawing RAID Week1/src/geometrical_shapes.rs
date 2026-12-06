@@ -19,11 +19,6 @@ impl Point {
     pub fn new(x: i32, y: i32) -> Point {
         Point { x, y }
     }
-
-    pub fn random(width: i32, height: i32) -> Point {
-        let mut rng = rand::thread_rng();
-        Point::new(rng.gen_range(0..width), rng.gen_range(0..height))
-    }
 }
 
 pub struct Line {
@@ -37,12 +32,6 @@ impl Line {
             start: Point::new(start.x, start.y),
             end: Point::new(end.x, end.y),
         }
-    }
-
-    pub fn random(width: i32, height: i32) -> Line {
-        let start = Point::random(width, height);
-        let end = Point::random(width, height);
-        Line::new(&start, &end)
     }
 }
 
@@ -64,16 +53,13 @@ impl Triangle {
 
 impl Drawable for Line {
     fn color(&self) -> Color {
-        fn color(&self) -> Color {
-            Color::rgb(255, 0, 0)
-        }
+        Color::rgb(255, 0, 0)
     }
 
     fn draw(&self, image: &mut Image) {
-        tfn draw(&self, image: &mut Image) {
-            let dx = self.end.x - self.start.x;
-            let dy = self.end.y - self.start.y;
-            let steps = dx.abs().max(dy.abs()).max(1);
+        let dx = self.end.x - self.start.x;
+        let dy = self.end.y - self.start.y;
+        let steps = dx.abs().max(dy.abs()).max(1);
 
         for i in 0..=steps {
             let x = self.start.x + dx * i / steps;
