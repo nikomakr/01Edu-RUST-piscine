@@ -38,6 +38,12 @@ impl Line {
             end: Point::new(end.x, end.y),
         }
     }
+
+    pub fn random(width: i32, height: i32) -> Line {
+        let start = Point::random(width, height);
+        let end = Point::random(width, height);
+        Line::new(&start, &end)
+    }
 }
 
 pub struct Triangle {
