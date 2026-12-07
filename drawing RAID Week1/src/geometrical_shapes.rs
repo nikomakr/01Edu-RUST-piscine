@@ -174,3 +174,34 @@ impl Drawable for Circle {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn random_point_stays_inside_image() {
+        for _ in 0..1000 {
+            let p = Point::random(100, 50);
+            assert!(p.x >= 0 && p.x < 100);
+            assert!(p.y >= 0 && p.y < 50);
+        }
+    }
+
+    #[test]
+    fn rectangle_handles_reversed_points() {
+        let r = Rectangle::new(&Point::new(150, 300), &Point::new(50, 60));
+        assert_eq!(r.top_left.x, 50);
+        assert_eq!(r.top_left.y, 60);
+        assert_eq!(r.bottom_right.x, 150);
+        assert_eq!(r.bottom_right.y, 300);
+    }
+
+    #[test]
+    fn line_with_identical_points_draws_without_panic() {
+        let p = Point::new(5, 5);
+        let line = Line::new(&p, &p);
+        let mut image = Image::blank(10, 10);
+        line.draw(&mut image);
+    }
+}
