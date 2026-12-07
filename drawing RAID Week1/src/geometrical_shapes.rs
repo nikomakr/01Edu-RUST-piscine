@@ -19,6 +19,33 @@ impl Point {
     pub fn new(x: i32, y: i32) -> Point {
         Point { x, y }
     }
+
+    pub fn random(width: i32, height: i32) -> Point {
+        let mut rng = rand::thread_rng();
+        Point::new(rng.gen_range(0..width), rng.gen_range(0..height))
+    }
+}
+
+impl Drawable for Point {
+    fn color(&self) -> Color {
+        Color::rgb(0, 255, 0)
+    }
+
+    fn draw(&self, image: &mut Image) {
+        image.display(self.x, self.y, self.color());
+    }
+}
+
+fn draw_segment(start: &Point, end: &Point, color: Color, image: &mut Image) {
+    let dx = end.x - start.x;
+    let dy = end.y - start.y;
+    let steps = dx.abs().max(dy.abs()).max(1);
+
+    for i in 0..=steps {
+        let x = start.x + dx * i / steps;
+        let y = start.y + dy * i / steps;
+        image.display(x, y, color.clone());
+    }
 }
 
 pub struct Line {
@@ -32,6 +59,22 @@ impl Line {
             start: Point::new(start.x, start.y),
             end: Point::new(end.x, end.y),
         }
+    }
+
+    pub fn random(width: i32, height: i32) -> Line {
+        let start = Point::random(width, height);
+        let end = Point::random(width, height);
+        Line::new(&start, &end)
+    }
+}
+
+impl Drawable for Line {
+    fn color(&self) -> Color {
+        Color::rgb(255, 0, 0)
+    }
+
+    fn draw(&self, image: &mut Image) {
+        draw_segment(&self.start, &self.end, self.color(), image);
     }
 }
 
@@ -51,20 +94,83 @@ impl Triangle {
     }
 }
 
-impl Drawable for Line {
+impl Drawable for Triangle {
     fn color(&self) -> Color {
-        Color::rgb(255, 0, 0)
+        Color::rgb(0, 0, 255)
     }
 
     fn draw(&self, image: &mut Image) {
-        let dx = self.end.x - self.start.x;
-        let dy = self.end.y - self.start.y;
-        let steps = dx.abs().max(dy.abs()).max(1);
+        draw_segment(&self.a, &self.b, self.color(), image);
+        draw_segment(&self.b, &self.c, self.color(), image);
+        draw_segment(&self.c, &self.a, self.color(), image);
+    }
+}
 
-        for i in 0..=steps {
-            let x = self.start.x + dx * i / steps;
-            let y = self.start.y + dy * i / steps;
-            image.display(x, y, self.color());
+pub struct Rectangle {
+    pub top_left: Point,
+    pub bottom_right: Point,
+}
+
+impl Rectangle {
+    pub fn new(a: &Point, b: &Point) -> Rectangle {
+        Rectangle {
+            top_left: Point::new(a.x.min(b.x), a.y.min(b.y)),
+            bottom_right: Point::new(a.x.max(b.x), a.y.max(b.y)),
+        }
+    }
+}
+
+impl Drawable for Rectangle {
+    fn color(&self) -> Color {
+        Color::rgb(255, 255, 0)
+    }
+
+    fn draw(&self, image: &mut Image) {
+        let top_right = Point::new(self.bottom_right.x, self.top_left.y);
+        let bottom_left = Point::new(self.top_left.x, self.bottom_right.y);
+
+        draw_segment(&self.top_left, &top_right, self.color(), image);
+        draw_segment(&top_right, &self.bottom_right, self.color(), image);
+        draw_segment(&self.bottom_right, &bottom_left, self.color(), image);
+        draw_segment(&bottom_left, &self.top_left, self.color(), image);
+    }
+}
+
+pub struct Circle {
+    pub center: Point,
+    pub radius: i32,
+}
+
+impl Circle {
+    pub fn new(center: &Point, radius: i32) -> Circle {
+        Circle {
+            center: Point::new(center.x, center.y),
+            radius,
+        }
+    }
+
+    pub fn random(width: i32, height: i32) -> Circle {
+        let mut rng = rand::thread_rng();
+        let radius = rng.gen_range(5..=60);
+        Circle::new(&Point::random(width, height), radius)
+    }
+}
+
+impl Drawable for Circle {
+    fn color(&self) -> Color {
+        Color::rgb(255, 0, 255)
+    }
+
+    fn draw(&self, image: &mut Image) {
+        let r = self.radius;
+        let (cx, cy) = (self.center.x, self.center.y);
+
+        for d in -r..=r {
+            let e = ((r * r - d * d) as f64).sqrt().round() as i32;
+            image.display(cx + d, cy + e, self.color());
+            image.display(cx + d, cy - e, self.color());
+            image.display(cx + e, cy + d, self.color());
+            image.display(cx - e, cy + d, self.color());
         }
     }
 }
