@@ -1,6 +1,6 @@
 # drawing
 
-Repo to create for this project: https://learn.01founders.co/git/nmakridi/drawing
+Repo to create for this project: <https://learn.01founders.co/git/nmakridi/drawing>
 
 Rust project version: 1.85.1
 

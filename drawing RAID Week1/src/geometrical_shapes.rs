@@ -205,3 +205,78 @@ mod tests {
         line.draw(&mut image);
     }
 }
+
+pub struct Pentagon {
+    pub points: [Point; 5],
+}
+
+impl Pentagon {
+    pub fn new(points: [&Point; 5]) -> Pentagon {
+        Pentagon {
+            points: points.map(|p| Point::new(p.x, p.y)),
+        }
+    }
+}
+
+impl Drawable for Pentagon {
+    fn color(&self) -> Color {
+        Color::rgb(255, 128, 0)
+    }
+
+    fn draw(&self, image: &mut Image) {
+        for i in 0..5 {
+            draw_segment(
+                &self.points[i],
+                &self.points[(i + 1) % 5],
+                self.color(),
+                image,
+            );
+        }
+    }
+}
+
+const DEPTH: i32 = 30;
+
+pub struct Cube {
+    pub top_left: Point,
+    pub size: i32,
+}
+
+impl Cube {
+    pub fn new(top_left: &Point, size: i32) -> Cube {
+        Cube {
+            top_left: Point::new(top_left.x, top_left.y),
+            size,
+        }
+    }
+}
+
+impl Drawable for Cube {
+    fn color(&self) -> Color {
+        Color::rgb(0, 255, 255)
+    }
+
+    fn draw(&self, image: &mut Image) {
+        let (x, y, s) = (self.top_left.x, self.top_left.y, self.size);
+
+        let front = [
+            Point::new(x, y),
+            Point::new(x + s, y),
+            Point::new(x + s, y + s),
+            Point::new(x, y + s),
+        ];
+        let back = [
+            Point::new(x + DEPTH, y - DEPTH),
+            Point::new(x + s + DEPTH, y - DEPTH),
+            Point::new(x + s + DEPTH, y + s - DEPTH),
+            Point::new(x + DEPTH, y + s - DEPTH),
+        ];
+
+        for i in 0..4 {
+            let j = (i + 1) % 4;
+            draw_segment(&front[i], &front[j], self.color(), image);
+            draw_segment(&back[i], &back[j], self.color(), image);
+            draw_segment(&front[i], &back[i], self.color(), image);
+        }
+    }
+}
